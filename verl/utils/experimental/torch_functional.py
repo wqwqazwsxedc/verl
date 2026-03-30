@@ -16,7 +16,7 @@ from typing import Optional
 
 import torch
 
-
+@torch.compile
 def _fused_linear_for_ppo_fwd(
     hidden_states: torch.FloatTensor,
     vocab_weights: torch.FloatTensor,
@@ -36,7 +36,7 @@ def _fused_linear_for_ppo_fwd(
 
     return token_log_probs.to(orig_dtype), entropy.to(orig_dtype)
 
-
+@torch.compile
 def _fused_linear_for_ppo_bwd(
     dlog_probs: Optional[torch.FloatTensor],
     dentropy: Optional[torch.FloatTensor],

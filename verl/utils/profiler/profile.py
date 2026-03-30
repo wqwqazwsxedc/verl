@@ -228,7 +228,7 @@ class TorchMemoryProfiler:
             stack_depth = tool_config.stack_depth
         else:
             trace_alloc_max_entries = 100_000
-            stack_depth = 32
+            stack_depth = 128
 
         # Best-effort enable memory history once
         if not TorchMemoryProfiler._memory_history_enabled:

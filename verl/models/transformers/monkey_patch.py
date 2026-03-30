@@ -20,7 +20,7 @@ from types import SimpleNamespace
 from typing import Optional
 
 import torch
-from transformers.modeling_flash_attention_utils import _flash_attention_forward
+from verl.models.transformers.modeling_flash_attention_utils import _flash_attention_forward
 from transformers.modeling_utils import PreTrainedModel
 
 from verl.utils.import_utils import is_trl_available
@@ -143,7 +143,7 @@ def _ulysses_flash_attention_forward(
 
     # (bsz, seq_len, n_head/n, head_dim)
     query_length = query_states.size(1)
-    attn_output = _flash_attention_forward(
+    attn_output = guarded_fattn(
         query_states, key_states, value_states, attention_mask, query_length, *args, position_ids=position_ids, **kwargs
     )
 
@@ -154,6 +154,11 @@ def _ulysses_flash_attention_forward(
 
     return attn_output
 
+@torch.compiler.disable
+def guarded_fattn(*args, **kwargs):
+    return _flash_attention_forward(
+        *args, **kwargs
+    )
 
 def patch_vlm_for_ulysses_input_slicing(model_class: type):
     """
