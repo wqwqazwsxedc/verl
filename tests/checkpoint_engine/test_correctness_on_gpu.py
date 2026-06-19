@@ -200,7 +200,7 @@ async def test_mooncake_checkpoint_engine(
     num_nodes=1,
     num_gpus_per_node=4,
     check_allclose=True,
-    model_path="swiss-ai/Apertus-8B-Instruct-2509",
+    model_path="Qwen/Qwen3-4B-Thinking-2507",
 ):
     # model_path = os.path.expanduser(model_path)
     ray.init(
